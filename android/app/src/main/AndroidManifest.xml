@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
-        android:label="taguinod_mobprog"
+        android:label="KDA Social"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

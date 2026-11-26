@@ -1,11 +1,11 @@
 {
-    "name": "taguinod_mobprog",
-    "short_name": "taguinod_mobprog",
+    "name": "KDA Social",
+    "short_name": "KDA Social",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Connect with your community on KDA Social.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

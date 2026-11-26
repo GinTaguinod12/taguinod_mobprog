@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:taguinod_mobprog/constants.dart';
 
 // ✅ ENHANCEMENT 3: Hiwalay na Widget para sa Like Button
 class LikeButtonWidget extends StatelessWidget {
@@ -24,13 +25,13 @@ class LikeButtonWidget extends StatelessWidget {
             Icon(
               isLiked ? Icons.thumb_up_alt : Icons.thumb_up_alt_outlined,
               size: 20,
-              color: isLiked ? Colors.blue : Colors.grey[700],
+              color: isLiked ? fbPrimary : Colors.grey[700],
             ),
             const SizedBox(width: 6),
             Text(
               likeCount > 0 ? 'Like ($likeCount)' : 'Like',
               style: TextStyle(
-                color: isLiked ? Colors.blue : Colors.grey[700],
+                color: isLiked ? fbPrimary : Colors.grey[700],
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
               ),

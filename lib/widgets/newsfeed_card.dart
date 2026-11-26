@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:taguinod_mobprog/constants.dart';
 import 'package:taguinod_mobprog/widgets/action_buttons.dart'; // ✅ I-import ang bagong file
 
 class NewsfeedCard extends StatefulWidget {
@@ -120,7 +121,7 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
               padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
               child: Row(
                 children: [
-                  const Icon(Icons.thumb_up, color: Colors.blue, size: 16),
+                  const Icon(Icons.thumb_up, color: fbPrimary, size: 16),
                   const SizedBox(width: 4),
                   Text(
                     currentLikes.toString(),
