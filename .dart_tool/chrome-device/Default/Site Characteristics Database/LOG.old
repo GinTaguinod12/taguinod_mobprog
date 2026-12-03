@@ -1,3 +1,7 @@
-2026/11/26-21:48:23.228 b74c Reusing MANIFEST C:\Users\Ginziel\AppData\Local\Temp\flutter_tools.bbce8e06\flutter_tools_chrome_device.feae7b96\Default\Site Characteristics Database/MANIFEST-000001
-2026/11/26-21:48:23.229 b74c Recovering log #3
-2026/11/26-21:48:23.229 b74c Reusing old log C:\Users\Ginziel\AppData\Local\Temp\flutter_tools.bbce8e06\flutter_tools_chrome_device.feae7b96\Default\Site Characteristics Database/000003.log 
+2026/11/27-00:18:16.304 d7ec Reusing MANIFEST C:\Users\Ginziel\AppData\Local\Temp\flutter_tools.7e515984\flutter_tools_chrome_device.38de456a\Default\Site Characteristics Database/MANIFEST-000001
+2026/11/27-00:18:16.304 d7ec Recovering log #3
+2026/11/27-00:18:16.305 d7ec Level-0 table #6: started
+2026/11/27-00:18:16.309 d7ec Level-0 table #6: 328 bytes OK
+2026/11/27-00:18:16.309 d7ec Recovering log #6
+2026/11/27-00:18:16.309 d7ec Reusing old log C:\Users\Ginziel\AppData\Local\Temp\flutter_tools.7e515984\flutter_tools_chrome_device.38de456a\Default\Site Characteristics Database/000006.log 
+2026/11/27-00:18:16.313 d7ec Delete type=0 #3

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-// KDA Social palette, adapted from the supplied navy, slate, peach, and red reference.
 const Color fbPrimary = Color(0xFFB4182D);
 const Color fbSecondary = Color(0xFF54162B);
 const Color fbDarkPrimary = Color(0xFF181A2F);

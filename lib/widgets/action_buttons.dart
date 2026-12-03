@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:taguinod_mobprog/constants.dart';
 
-// ✅ ENHANCEMENT 3: Hiwalay na Widget para sa Like Button
 class LikeButtonWidget extends StatelessWidget {
   final bool isLiked;
   final int likeCount;
@@ -43,7 +42,6 @@ class LikeButtonWidget extends StatelessWidget {
   }
 }
 
-// ✅ ENHANCEMENT 3: Hiwalay na Widget para sa Comment Button
 class CommentButtonWidget extends StatelessWidget {
   final int commentCount;
   final VoidCallback onTap;
@@ -62,11 +60,7 @@ class CommentButtonWidget extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 8),
         child: Row(
           children: [
-            Icon(
-              Icons.chat_bubble_outline,
-              size: 20,
-              color: Colors.grey[700],
-            ),
+            Icon(Icons.chat_bubble_outline, size: 20, color: Colors.grey[700]),
             const SizedBox(width: 6),
             Text(
               commentCount > 0 ? 'Comment ($commentCount)' : 'Comment',
@@ -83,7 +77,6 @@ class CommentButtonWidget extends StatelessWidget {
   }
 }
 
-// ✅ Share Button (para kumpleto pa rin, pero hindi required)
 class ShareButtonWidget extends StatelessWidget {
   final VoidCallback onTap;
 

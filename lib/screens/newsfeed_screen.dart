@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:taguinod_mobprog/constants.dart';
-import 'package:taguinod_mobprog/widgets/newsfeed_card.dart';
+import 'package:taguinod_mobprog/widgets/post_card.dart';
 
 class NewsfeedScreen extends StatelessWidget {
   const NewsfeedScreen({super.key});
 
-  // Update this list to add, remove, or edit posts. Each post has its own
-  // counts, date, and optional image (null means no placeholder is shown).
   static const List<_Post> _posts = [
     _Post(
       userName: 'Ahri',
@@ -45,7 +43,7 @@ class NewsfeedScreen extends StatelessWidget {
         itemCount: _posts.length,
         itemBuilder: (context, index) {
           final post = _posts[index];
-          return NewsfeedCard(
+          return PostCard(
             key: ValueKey('${post.userName}-${post.date}'),
             userName: post.userName,
             avatarimage: post.avatarImage,

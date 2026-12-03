@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:taguinod_mobprog/constants.dart';
 import 'package:taguinod_mobprog/screens/newsfeed_screen.dart';
 import 'package:taguinod_mobprog/screens/notification_screen.dart';
+import 'package:taguinod_mobprog/screens/profile_screen.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class Homescreen  extends StatefulWidget {
@@ -14,7 +15,12 @@ class Homescreen  extends StatefulWidget {
 class _HomescreenState extends State<Homescreen> {
   final PageController _pageController = PageController();
   int _selectedIndex = 0;
-  static const _pageTitles = ['KDA Updates', 'Notifications', 'Marketplace', 'Profile'];
+  static const _pageTitles = [
+    'KDA Updates',
+    'Notifications',
+    'Marketplace',
+    ProfileScreen.profileName,
+  ];
 
   @override
   void dispose() {
@@ -46,7 +52,7 @@ class _HomescreenState extends State<Homescreen> {
           NewsfeedScreen(),
           NotificationScreen(),
           _PlaceholderPage(icon: Icons.storefront, message: 'Marketplace'),
-          _PlaceholderPage(icon: Icons.person, message: 'Your profile'),
+          ProfileScreen(),
         ],
         onPageChanged: (page) {
           setState(() {

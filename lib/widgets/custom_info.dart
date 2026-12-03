@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 
-class NotificationWidget extends StatelessWidget {
-  const NotificationWidget({
+class CustomInfo extends StatelessWidget {
+  const CustomInfo({
     super.key,
+    this.avatarImage,
     required this.name,
     required this.post,
     required this.description,
   });
 
+  final String? avatarImage;
   final String name;
   final String post;
   final String description;
@@ -18,7 +20,15 @@ class NotificationWidget extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       child: Row(
         children: [
-          const Icon(Icons.person),
+          CircleAvatar(
+            backgroundColor: Colors.grey[300],
+            backgroundImage: avatarImage != null && avatarImage!.isNotEmpty
+                ? AssetImage(avatarImage!)
+                : null,
+            child: avatarImage == null || avatarImage!.isEmpty
+                ? const Icon(Icons.person, color: Colors.grey)
+                : null,
+          ),
           const SizedBox(width: 16),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,

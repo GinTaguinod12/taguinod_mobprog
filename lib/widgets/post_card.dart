@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:taguinod_mobprog/constants.dart';
-import 'package:taguinod_mobprog/widgets/action_buttons.dart'; // ✅ I-import ang bagong file
+import 'package:taguinod_mobprog/widgets/action_buttons.dart';
 
-class NewsfeedCard extends StatefulWidget {
+class PostCard extends StatefulWidget {
   final String userName;
   final String? avatarimage;
   final String date;
@@ -11,7 +11,7 @@ class NewsfeedCard extends StatefulWidget {
   final int numOfComments;
   final String? image;
 
-  const NewsfeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     this.avatarimage,
@@ -23,10 +23,10 @@ class NewsfeedCard extends StatefulWidget {
   });
 
   @override
-  State<NewsfeedCard> createState() => _NewsfeedCardState();
+  State<PostCard> createState() => _PostCardState();
 }
 
-class _NewsfeedCardState extends State<NewsfeedCard> {
+class _PostCardState extends State<PostCard> {
   bool isLiked = false;
   late int currentLikes;
 
@@ -34,6 +34,14 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
   void initState() {
     super.initState();
     currentLikes = widget.numOfLikes;
+  }
+
+  @override
+  void didUpdateWidget(covariant PostCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.numOfLikes != widget.numOfLikes) {
+      currentLikes = widget.numOfLikes + (isLiked ? 1 : 0);
+    }
   }
 
   void _toggleLike() {
@@ -51,7 +59,6 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // 1. HEADER
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
             child: Row(
@@ -60,10 +67,12 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
                 CircleAvatar(
                   radius: 20,
                   backgroundColor: Colors.grey[300],
-                  backgroundImage: widget.avatarimage != null
+                  backgroundImage: widget.avatarimage != null &&
+                          widget.avatarimage!.isNotEmpty
                       ? AssetImage(widget.avatarimage!)
                       : null,
-                  child: widget.avatarimage == null
+                  child: widget.avatarimage == null ||
+                          widget.avatarimage!.isEmpty
                       ? const Icon(Icons.person, color: Colors.grey)
                       : null,
                 ),
@@ -101,7 +110,6 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
             ),
           ),
 
-          // 2. POST TEXT
           if (widget.postContent.isNotEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12.0),
@@ -112,10 +120,8 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
             ),
           const SizedBox(height: 8),
 
-          // 3. IMAGE (Enhancement 1)
           PostImageWidget(imagePath: widget.image),
 
-          // 4. LIKE COUNT (Total likes sa itaas ng buttons)
           if (currentLikes > 0)
             Padding(
               padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
@@ -133,32 +139,26 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
 
           Divider(height: 1, color: Colors.grey[300]),
 
-          // 5. ACTION BUTTONS (Enhancement 3 - Widget based na!)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 4),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                // ✅ Like Button Widget
                 LikeButtonWidget(
                   isLiked: isLiked,
                   likeCount: currentLikes,
                   onTap: _toggleLike,
                 ),
-                // ✅ Comment Button Widget
                 CommentButtonWidget(
                   commentCount: widget.numOfComments,
                   onTap: () {},
                 ),
-                // ✅ Share Button Widget
                 ShareButtonWidget(onTap: () {}),
               ],
             ),
           ),
 
           Divider(height: 1, color: Colors.grey[300]),
-
-          // 6. COMMENT INPUT & VIEW COMMENTS
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
             child: Column(
@@ -183,8 +183,8 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
                         ),
                         child: Text(
                           'Write a comment...',
-                          style:
-                              TextStyle(color: Colors.grey[600], fontSize: 13),
+                          style: TextStyle(
+                              color: Colors.grey[600], fontSize: 13),
                         ),
                       ),
                     ),
@@ -202,15 +202,13 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
               ],
             ),
           ),
+
         ],
       ),
     );
   }
 }
 
-// ---------------------------------------------------------
-// ENHANCEMENT 1: HIWALAY NA WIDGET PARA SA POST IMAGE
-// ---------------------------------------------------------
 class PostImageWidget extends StatelessWidget {
   final String? imagePath;
 

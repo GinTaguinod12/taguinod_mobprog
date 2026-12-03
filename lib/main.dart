@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:taguinod_mobprog/screens/home_screen.dart';
 import 'package:taguinod_mobprog/screens/newsfeed_screen.dart';
 import 'package:taguinod_mobprog/screens/notification_screen.dart'; 
+import 'package:taguinod_mobprog/screens/profile_screen.dart';
 
 
 
@@ -27,7 +28,8 @@ class MainApp extends StatelessWidget {
           routes: {
             "/newsfeed": (context) => const NewsfeedScreen(),
             "/home": (context) => const Homescreen(),
-            "/notification": (context) => const NotificationScreen(),
+            "/notification": (context) => const NotificationScreen(standalone: true),
+            "/profile": (context) => const ProfileScreen(),
           },
         );
       },
